@@ -1,0 +1,60 @@
+{
+  "aiolos": {
+    "chk_sha256": "61caccf388d161422b2eeaed6d1bd22d69d1f1a848fb72cdb86e525c33452c44",
+    "starts": [
+      {"slot": 0, "label": "12 o’clock", "center": [2272, 208], "entrance": "Broad main hillside foot", "gates": [[3156, 556, 2708, 788], [3132, 540, 3156, 556]]},
+      {"slot": 1, "label": "7 o’clock", "center": [256, 2896], "entrance": "Broad main hillside foot", "gates": [[144, 2024, 588, 2252], [588, 2252, 572, 2276]]},
+      {"slot": 2, "label": "5 o’clock", "center": [3840, 3056], "entrance": "Broad main hillside foot", "gates": [[3200, 3836, 3200, 3300], [3196, 3844, 3200, 3836]]}
+    ]
+  },
+  "attitude": {
+    "chk_sha256": "2169ab49ce7a79e20d09670f826d5d8aee608886463c42ad745ca61bf38d6887",
+    "starts": [
+      {"slot": 0, "label": "1 o’clock", "center": [3808, 272], "entrance": "Main ramp foot", "gates": [[3700, 1028, 3636, 1092], [3700, 1020, 3700, 1028], [3636, 1092, 3628, 1092]]},
+      {"slot": 1, "label": "5 o’clock", "center": [3808, 3824], "entrance": "Main ramp foot", "gates": [[3148, 3716, 3084, 3652], [3156, 3716, 3148, 3716], [3084, 3652, 3084, 3644]]},
+      {"slot": 2, "label": "7 o’clock", "center": [288, 3824], "entrance": "Main ramp foot", "gates": [[408, 3080, 504, 3032]]},
+      {"slot": 3, "label": "11 o’clock", "center": [288, 272], "entrance": "Main ramp foot", "gates": [[904, 408, 1000, 456]]}
+    ]
+  },
+  "backrooms": {
+    "chk_sha256": "5ddf7b9ea3e79a7e9d8503b8a39c17330c7d56dfab3bfe24a9d8eeb48fe5f2cc",
+    "starts": [
+      {"slot": 0, "label": "1 o’clock", "center": [3808, 272], "entrance": "Main ramp foot", "gates": [[3632, 1056, 3472, 1056], [3628, 1052, 3632, 1056], [3472, 1056, 3468, 1052]]},
+      {"slot": 1, "label": "5 o’clock", "center": [3808, 3824], "entrance": "Main ramp foot", "gates": [[3044, 3664, 3044, 3516], [3076, 3660, 3044, 3664]]},
+      {"slot": 2, "label": "7 o’clock", "center": [288, 3792], "entrance": "Main ramp foot", "gates": [[464, 3032, 624, 3032], [460, 3044, 464, 3032], [624, 3032, 620, 3044]]},
+      {"slot": 3, "label": "11 o’clock", "center": [288, 272], "entrance": "Main ramp foot", "gates": [[1052, 435, 1052, 587], [1020, 436, 1052, 435]]}
+    ]
+  },
+  "colorless-fate": {
+    "chk_sha256": "e1e97c04af569ee1ac7cd788f2acda66b1bde1f9d5fdc336f2e2d4d75523e0a2",
+    "starts": [
+      {"slot": 0, "label": "2 o’clock", "center": [3808, 848], "entrance": "Main ramp foot", "gates": [[3696, 1408, 3600, 1408]]},
+      {"slot": 1, "label": "8 o’clock", "center": [288, 2256], "entrance": "Main ramp foot", "gates": [[400, 1656, 496, 1656]]}
+    ]
+  },
+  "knockout": {
+    "chk_sha256": "26362fd4390731d351c3e862ef64a1b8203b043d17667ea5eb6e895d729c779b",
+    "starts": [
+      {"slot": 0, "label": "11 o’clock", "center": [288, 272], "entrance": "Main ramp foot", "gates": [[368, 960, 208, 960]]},
+      {"slot": 1, "label": "7 o’clock", "center": [288, 3824], "entrance": "Main ramp foot", "gates": [[208, 3128, 368, 3128]]},
+      {"slot": 2, "label": "1 o’clock", "center": [3808, 272], "entrance": "Main ramp foot", "gates": [[3888, 960, 3728, 960]]},
+      {"slot": 3, "label": "5 o’clock", "center": [3808, 3824], "entrance": "Main ramp foot", "gates": [[3728, 3128, 3888, 3128]]}
+    ]
+  },
+  "octagon": {
+    "chk_sha256": "1b56874103780b6673fb07d81c7dff12374cb1c2b0818995e527d212e7f269a4",
+    "starts": [
+      {"slot": 0, "label": "5 o’clock", "center": [3808, 3824], "entrance": "Outer foot of the raised main entrance", "gates": [[3048, 3860, 3048, 3692], [3076, 3860, 3048, 3860], [3048, 3692, 3076, 3692]]},
+      {"slot": 1, "label": "7 o’clock", "center": [288, 3824], "entrance": "Outer foot of the raised main entrance", "gates": [[302, 3072, 466, 3072]]},
+      {"slot": 2, "label": "1 o’clock", "center": [3808, 272], "entrance": "Outer foot of the raised main entrance", "gates": [[3794, 1028, 3630, 1028], [3796, 1020, 3794, 1028], [3630, 1028, 3628, 1020]]},
+      {"slot": 3, "label": "11 o’clock", "center": [288, 272], "entrance": "Outer foot of the raised main entrance", "gates": [[1048, 236, 1048, 404], [1020, 236, 1048, 236], [1048, 404, 1020, 404]]}
+    ]
+  },
+  "odyssey": {
+    "chk_sha256": "84ab2cad7cb892a8a62b5ea2c9d7229cf608fdbbda3247a95b26813d7df86fd3",
+    "starts": [
+      {"slot": 0, "label": "1 o’clock", "center": [3328, 432], "entrance": "Main ramp foot", "gates": [[3224, 1088, 3148, 1020], [3236, 1084, 3224, 1088]]},
+      {"slot": 1, "label": "7 o’clock", "center": [256, 3728], "entrance": "Main ramp foot", "gates": [[352, 3012, 440, 3080], [348, 3012, 352, 3012]]}
+    ]
+  }
+}

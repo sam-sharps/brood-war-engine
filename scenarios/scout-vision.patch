@@ -1,0 +1,73 @@
+--- bwgame.h
++++ bwgame.h
+@@ -2,6 +2,7 @@
+ #define BWGAME_BWGAME_H
+ 
+ #include "util.h"
++#include "sight_audit.h"
+ #include "data_types.h"
+ #include "game_types.h"
+ #include "data_loading.h"
+@@ -13117,6 +13118,7 @@
+ 				if (tile_x + cur.x >= game_st.map_tile_width) continue;
+ 				if (tile_y + cur.y >= game_st.map_tile_height) continue;
+ 				auto& tile = base_tile[cur.relative_tile_index];
++				sight_audit::reveal(&tile - &st.tiles[0], reveal_to);
+ 				tile.visible &= visibility_mask;
+ 				tile.explored &= visibility_mask;
+ 				vision_propagation[index] = (uint32_t)tile.flags << 16 | (uint32_t)tile.explored << 8 | (uint32_t)tile.visible;
+@@ -13131,6 +13133,7 @@
+ 					if (cur.prev2 == (size_t)~0 || (vision_propagation[cur.prev2] & required_tile_mask)) continue;
+ 				}
+ 				auto& tile = base_tile[cur.relative_tile_index];
++				sight_audit::reveal(&tile - &st.tiles[0], reveal_to);
+ 				tile.visible &= visibility_mask;
+ 				tile.explored &= visibility_mask;
+ 				vision_propagation[index] = (uint32_t)tile.flags << 16 | (uint32_t)tile.explored << 8 | (uint32_t)tile.visible;
+@@ -13144,6 +13147,7 @@
+ 				if (tile_x + cur->x >= game_st.map_tile_width) continue;
+ 				if (tile_y + cur->y >= game_st.map_tile_height) continue;
+ 				auto& tile = base_tile[cur->relative_tile_index];
++				sight_audit::reveal(&tile - &st.tiles[0], reveal_to);
+ 				tile.visible &= visibility_mask;
+ 				tile.explored &= visibility_mask;
+ 			}
+@@ -13165,7 +13169,9 @@
+ 				}
+ 			}
+ 		}
++		sight_audit::source = get_unit_tag32(u);
+ 		reveal_sight_at(u->sprite->position, unit_sight_range(u) / 32u, visible_to, u_flying(u));
++		sight_audit::source = 0;
+ 	}
+ 
+ 	void turn_turret(unit_t* u, direction_t turn) {
+@@ -13233,12 +13239,16 @@
+ 
+ 		if ((size_t)tile_from_x == tile_to_x && (size_t)tile_from_y == tile_to_y) return false;
+ 
+-		uint8_t visibility_flags = 0;
++		uint8_t visibility_flags = 0, sources = 0; unsigned writer = 0;
+ 		for (size_t y = tile_from_y; y != tile_to_y; ++y) {
+ 			for (size_t x = tile_from_x; x != tile_to_x; ++x) {
+ 				visibility_flags |= ~st.tiles[y * game_st.map_tile_width + x].visible;
+-			}
+-		}
++				sources |= sight_audit::at(y * game_st.map_tile_width + x);
++			if(sight_audit::record_identity) writer = sight_audit::merge(writer,sight_audit::writer(y * game_st.map_tile_width + x));
++			}
++		}
++		sight_audit::contributors[t->sprite] = sources;
++		if (sight_audit::record_identity) sight_audit::sprite_writer[t->sprite] = writer;
+ 		if (t->sprite->visibility_flags != visibility_flags) {
+ 			set_sprite_visibility(t->sprite, visibility_flags);
+ 			return true;
+@@ -13936,6 +13946,8 @@
+ 		update_tiles = st.update_tiles_countdown == 0;
+ 
+ 		if (update_tiles) {
++			sight_audit::tiles.clear();
++			if (sight_audit::record_identity) sight_audit::writer_tags.clear();
+ 			for (auto& v : st.tiles) {
+ 				v.visible = 0xff;
+ 			}

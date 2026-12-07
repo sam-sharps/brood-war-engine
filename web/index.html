@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brood War Replay Viewer</title><link rel="stylesheet" href="viewer.css"></head>
+<body><main>
+<header><h1>Brood War Replay Viewer</h1><p>Choose the asset pack from your StarCraft installation, then open a replay.</p>
+<div class="files"><label>Game assets <input id="assets" type="file" accept=".gz" aria-describedby="asset-help"></label>
+<label>Replay <input id="replay" type="file" accept=".rep"></label>
+<label>Remastered artwork <input id="hd-files" type="file" webkitdirectory multiple aria-describedby="hd-status"></label></div>
+<p id="asset-help">Create your personal pack with <code>python3 web/pack.py --output ~/BroodWar.graphics.gz</code>. Both files are read on this device.</p>
+<p id="hd-status" role="status">Optional: choose the HD folder prepared for this replay.</p>
+</header>
+<div id="status" role="status">Choose a game asset pack and a replay.</div>
+<section id="viewer" aria-label="Replay viewer">
+<div id="field"><canvas id="game" aria-label="Battlefield" tabindex="0"></canvas><canvas id="minimap" aria-label="Minimap, click or drag to move the camera" hidden></canvas>
+<div id="hud" aria-label="Player economy"></div><div id="selection" aria-live="polite" hidden></div></div>
+<div id="controls"><button id="play" type="button">Play</button><output id="time">0:00</output>
+<input id="timeline" type="range" min="0" max="1" value="0" aria-label="Replay time">
+<label>Speed <select id="speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select></label>
+<label>Graphics <select id="graphics"><option value="classic">Classic</option><option value="remastered" disabled>Remastered</option></select></label>
+<label>Vision <select id="vision"><option value="-1">All players</option></select></label>
+<button id="fit" type="button">Fit map</button><button id="fullscreen" type="button">Full screen</button></div>
+</section>
+<p id="shortcuts">Space to play or pause · Arrow keys or right-drag to pan · Pinch or Ctrl-scroll to zoom · Drag to select · ⌘/Ctrl-F for full screen</p>
+</main><script type="module" src="viewer.js"></script></body></html>

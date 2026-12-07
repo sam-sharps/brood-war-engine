@@ -1,0 +1,16 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101714;color:#e7ede7}
+*{box-sizing:border-box}body{margin:0}main{max-width:1480px;margin:auto;padding:0 clamp(12px,3vw,44px) 24px}
+header{padding:24px 0 4px}h1{font-size:clamp(23px,4vw,38px);font-weight:600;letter-spacing:-.04em;margin:0}
+p{color:#aebeb3;line-height:1.5;margin:8px 0}code{color:#dae8db}.files,#controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.files{margin:14px 0 8px}.files label,#controls label{display:inline-flex;align-items:center;gap:7px}
+input,button,select{font:inherit;color:inherit}input[type=file]{max-width:220px;font-size:13px}
+button,select,input::file-selector-button{background:#2c3b32;color:#eff3ec;padding:6px 10px;border:1px solid #526255;border-radius:5px;cursor:pointer}
+button:disabled,select:disabled{opacity:.55;cursor:default}#asset-help,#shortcuts{font-size:13px}#status{padding:8px 0;min-height:35px;color:#ccdeca}
+#viewer{background:#0b0f0c;border:1px solid #39463b;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+#field{position:relative;height:clamp(320px,62vh,850px);width:100%;overflow:hidden}
+#game{width:100%;height:100%;display:block;outline-offset:-3px}#minimap{position:absolute;bottom:12px;left:12px;width:clamp(80px,12vw,160px);height:auto;border:1px solid #839682;image-rendering:pixelated;cursor:crosshair;touch-action:none}
+#hud,#selection{position:absolute;top:10px;padding:6px 9px;border-radius:5px;font-variant-numeric:tabular-nums;background:#101810dc;pointer-events:none;font-size:13px;white-space:pre-line}
+#hud{left:10px}#selection{right:10px}#hud:empty{display:none}#controls{padding:8px;font-size:14px}#timeline{flex:1 1 140px;min-width:48px;accent-color:#aad08e}
+#time{font-variant-numeric:tabular-nums}#viewer:fullscreen{height:100%;width:100%;border:0;border-radius:0}#viewer:fullscreen #field{flex:1 1 auto;height:100%}
+#viewer:fullscreen #controls{position:absolute;bottom:8px;left:max(16%,188px);right:10px;background:#101810d9;border-radius:6px}
+[hidden]{display:none!important}
